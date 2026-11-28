@@ -1,14 +1,16 @@
 import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
+from pathlib import Path
 
 # Load dataset
-df = pd.read_csv(r"D:\ML\Project\Anime Recommendor System\animeList.csv")  # Use your actual filename
-df = df[['Name', 'Genre', 'Rating']].dropna().reset_index(drop=True)
+data_path = Path(__file__).resolve().parent / "animeList.csv"
+df = pd.read_csv(data_path)
+df = df[['Name', 'Tags', 'Rating']].dropna().reset_index(drop=True)
 
 # TF-IDF vectorization on Tags
 tfidf = TfidfVectorizer(stop_words='english')
-tfidf_matrix = tfidf.fit_transform(df['Genre'])
+tfidf_matrix = tfidf.fit_transform(df['Tags'])
 
 # Mapping from anime title to index
 anime_indices = pd.Series(df.index, index=df['Name']).drop_duplicates()
